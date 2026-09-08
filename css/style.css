@@ -1,0 +1,375 @@
+/* ===== 主題色票 ===== */
+:root {
+  --bg: #0f1720;
+  --surface: #1a2733;
+  --text: #eef3f7;
+  --text-muted: #9fb0bd;
+  --border: #2c3e4c;
+  --grid-a: #17232d;
+  --grid-b: #1c2b36;
+  --snake-head: #7ee787;
+  --snake-body: #3fb950;
+  --food: #ff6b6b;
+  --powerup-speed: #f1c40f;
+  --powerup-slow: #56ccf2;
+  --powerup-ghost: #b48ff2;
+  --powerup-golden: #ffd700;
+  --obstacle: #4a5a68;
+  --accent: #58a6ff;
+  --danger: #f85149;
+  --focus-ring: #58a6ff;
+}
+
+html[data-theme="light"] {
+  --bg: #f4f7fa;
+  --surface: #ffffff;
+  --text: #16232c;
+  --text-muted: #5b6b78;
+  --border: #d6e0e6;
+  --grid-a: #eef2f5;
+  --grid-b: #e4ebef;
+  --snake-head: #2e9c3f;
+  --snake-body: #43b054;
+  --food: #e0483e;
+  --powerup-speed: #d6a400;
+  --powerup-slow: #1f9fd6;
+  --powerup-ghost: #8a5cd6;
+  --powerup-golden: #d6a400;
+  --obstacle: #a9b7c0;
+  --accent: #1268e0;
+  --danger: #d6362b;
+  --focus-ring: #1268e0;
+}
+
+@media (prefers-color-scheme: light) {
+  html:not([data-theme="dark"]) {
+    --bg: #f4f7fa;
+    --surface: #ffffff;
+    --text: #16232c;
+    --text-muted: #5b6b78;
+    --border: #d6e0e6;
+    --grid-a: #eef2f5;
+    --grid-b: #e4ebef;
+    --snake-head: #2e9c3f;
+    --snake-body: #43b054;
+    --food: #e0483e;
+    --powerup-speed: #d6a400;
+    --powerup-slow: #1f9fd6;
+    --powerup-ghost: #8a5cd6;
+    --powerup-golden: #d6a400;
+    --obstacle: #a9b7c0;
+    --accent: #1268e0;
+    --danger: #d6362b;
+    --focus-ring: #1268e0;
+  }
+}
+
+/* ===== reset ===== */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===== 版面 ===== */
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 12px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 100vh;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app-title {
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  width: 40px;
+  height: 40px;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-btn[aria-pressed="false"] {
+  opacity: 0.5;
+}
+
+/* ===== HUD ===== */
+.hud {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.hud-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 56px;
+}
+
+.hud-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.hud-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.powerup-status {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.powerup-status[hidden] {
+  display: none;
+}
+
+.powerup-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.powerup-bar {
+  flex: 1;
+  height: 6px;
+  background: var(--grid-a);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.powerup-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  width: 100%;
+  transition: width 0.1s linear;
+}
+
+/* ===== 遊戲區 ===== */
+.game-area {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 600px;
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  touch-action: none;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--grid-a);
+}
+
+/* ===== 覆蓋層 ===== */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+/* .overlay 的 display:flex 與瀏覽器預設的 [hidden]{display:none} 優先權相同，
+   後載入的樣式表會覆蓋掉 hidden 屬性；需要更高優先權的規則強制隱藏 */
+.overlay[hidden] {
+  display: none;
+}
+
+.overlay-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.overlay-panel h2 {
+  margin: 0;
+}
+
+.overlay-sub {
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.overlay-hint {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.overlay-transient .overlay-panel {
+  padding: 18px 24px;
+}
+
+.difficulty-select {
+  border: none;
+  padding: 0;
+  margin: 4px 0;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.difficulty-select legend {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.difficulty-select label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.9rem;
+}
+
+.primary-btn, .secondary-btn {
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.primary-btn {
+  background: var(--accent);
+  color: #06121f;
+}
+
+.secondary-btn {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.new-record-badge {
+  color: var(--powerup-golden);
+  font-weight: 700;
+  margin: 0;
+}
+
+.leaderboard-list {
+  text-align: left;
+  margin: 0;
+  padding: 0 0 0 1.4em;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.leaderboard-list li {
+  padding: 2px 0;
+}
+
+/* ===== 控制列 ===== */
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.control-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 48px);
+  grid-template-rows: repeat(3, 48px);
+  gap: 4px;
+}
+
+.dpad-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1.1rem;
+}
+
+.dpad-up { grid-column: 2; grid-row: 1; }
+.dpad-left { grid-column: 1; grid-row: 2; }
+.dpad-down { grid-column: 2; grid-row: 2; }
+.dpad-right { grid-column: 3; grid-row: 2; }
+
+/* ===== RWD ===== */
+@media (min-width: 768px) {
+  .dpad { display: none; }
+  .hud-stats { gap: 28px; }
+}
+
+@media (max-width: 767px) {
+  .app-title { font-size: 1.15rem; }
+  .hud-value { font-size: 1rem; }
+}
+
+/* ===== 減少動態效果 ===== */
+@media (prefers-reduced-motion: reduce) {
+  .powerup-bar-fill { transition: none; }
+}

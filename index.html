@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>貪食蛇</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="app-header">
+    <h1 class="app-title">🐍 貪食蛇</h1>
+    <div class="header-actions">
+      <button id="soundToggle" class="icon-btn" aria-label="切換音效" aria-pressed="true">🔊</button>
+      <button id="themeToggle" class="icon-btn" aria-label="切換深色主題" aria-pressed="true">🌙</button>
+    </div>
+  </header>
+
+  <section class="hud" aria-live="polite">
+    <div class="hud-stats">
+      <div class="hud-item"><span class="hud-label">分數</span><span id="scoreValue" class="hud-value">0</span></div>
+      <div class="hud-item"><span class="hud-label">最高</span><span id="highScoreValue" class="hud-value">0</span></div>
+      <div class="hud-item"><span class="hud-label">長度</span><span id="lengthValue" class="hud-value">3</span></div>
+      <div class="hud-item"><span class="hud-label">關卡</span><span id="levelValue" class="hud-value">1</span></div>
+    </div>
+    <div id="powerupStatus" class="powerup-status" hidden>
+      <span id="powerupLabel" class="powerup-label"></span>
+      <div class="powerup-bar"><div id="powerupBarFill" class="powerup-bar-fill"></div></div>
+    </div>
+  </section>
+
+  <main class="game-area">
+    <canvas id="gameCanvas" role="img" aria-label="貪食蛇遊戲畫面"></canvas>
+    <p id="gameStatusText" class="sr-only" aria-live="polite"></p>
+
+    <div id="startOverlay" class="overlay">
+      <div class="overlay-panel">
+        <h2>準備好了嗎？</h2>
+        <p class="overlay-sub">歷史最高分：<strong id="startHighScore">0</strong></p>
+        <fieldset class="difficulty-select">
+          <legend>選擇難度</legend>
+          <label><input type="radio" name="difficulty" value="EASY"> 簡單</label>
+          <label><input type="radio" name="difficulty" value="NORMAL" checked> 普通</label>
+          <label><input type="radio" name="difficulty" value="HARD"> 困難</label>
+        </fieldset>
+        <button id="startBtn" class="primary-btn">開始遊戲</button>
+        <p class="overlay-hint">方向鍵 / WASD 移動．空白鍵暫停．Enter 開始</p>
+      </div>
+    </div>
+
+    <div id="pauseOverlay" class="overlay" hidden>
+      <div class="overlay-panel">
+        <h2>已暫停</h2>
+        <button id="resumeBtn" class="primary-btn">繼續遊戲</button>
+        <button id="restartFromPauseBtn" class="secondary-btn">重新開始</button>
+      </div>
+    </div>
+
+    <div id="levelUpOverlay" class="overlay overlay-transient" hidden>
+      <div class="overlay-panel">
+        <h2 id="levelUpTitle">第 2 關完成！</h2>
+        <p id="levelUpNext" class="overlay-sub">下一關：十字路口</p>
+      </div>
+    </div>
+
+    <div id="gameOverOverlay" class="overlay" hidden>
+      <div class="overlay-panel">
+        <h2>遊戲結束</h2>
+        <p class="overlay-sub">本局分數：<strong id="finalScore">0</strong></p>
+        <p id="newRecordBadge" class="new-record-badge" hidden>🏆 新紀錄！</p>
+        <ol id="leaderboardList" class="leaderboard-list"></ol>
+        <button id="restartBtn" class="primary-btn">再玩一次</button>
+      </div>
+    </div>
+  </main>
+
+  <section class="controls">
+    <div class="control-buttons">
+      <button id="pauseBtn" class="secondary-btn">暫停</button>
+      <button id="restartBtn2" class="secondary-btn">重新開始</button>
+    </div>
+    <div class="dpad" aria-hidden="false">
+      <button class="dpad-btn dpad-up" data-dir="UP" aria-label="向上">▲</button>
+      <button class="dpad-btn dpad-left" data-dir="LEFT" aria-label="向左">◀</button>
+      <button class="dpad-btn dpad-down" data-dir="DOWN" aria-label="向下">▼</button>
+      <button class="dpad-btn dpad-right" data-dir="RIGHT" aria-label="向右">▶</button>
+    </div>
+  </section>
+
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
